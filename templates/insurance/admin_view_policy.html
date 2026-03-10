@@ -1,0 +1,27 @@
+{% extends 'insurance/adminbase.html' %}
+{% block title %}View Policies — ShieldNet{% endblock %}
+{% block topbar_title %}All Policies{% endblock %}
+{% block content %}
+<div class="flex-between page-hd">
+  <div><h2>Policies</h2></div>
+  <a href="/admin-add-policy" class="btn btn-teal btn-sm"><i class="fa-solid fa-plus"></i> Add Policy</a>
+</div>
+<div class="card fade-in">
+  <div class="table-wrap">
+    <table class="ins-table">
+      <thead><tr><th>#</th><th>Policy Name</th><th>Category</th><th>Sum Assured</th><th>Premium/yr</th><th>Tenure</th><th>Created</th></tr></thead>
+      <tbody>
+        {% for p in policies %}
+        <tr><td>{{ forloop.counter }}</td><td><strong>{{ p.policy_name }}</strong></td>
+        <td><span class="badge badge-teal">{{ p.category }}</span></td>
+        <td>KES {{ p.sum_assurance|floatformat:0 }}</td>
+        <td>KES {{ p.premium|floatformat:0 }}</td>
+        <td>{{ p.tenure }} yr{{ p.tenure|pluralize }}</td>
+        <td>{{ p.creation_date }}</td></tr>
+        {% empty %}<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--muted)">No policies yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

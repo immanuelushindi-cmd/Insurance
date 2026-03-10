@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Customer Portal — ShieldNet{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/ins.css' %}">
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="sidebar-brand-name">Shield<span>Net</span></span>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">
+        {% if customer.profile_pic %}
+          <img src="{% static customer.profile_pic.url %}" alt="Profile">
+        {% else %}
+          {{ request.user.first_name|first|upper }}
+        {% endif %}
+      </div>
+      <div>
+        <div class="sidebar-uname">{{ request.user.first_name }}</div>
+        <div class="sidebar-role">Customer</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">My Account</div>
+      <a href="/customer/customer-dashboard" class="nav-link {% if 'dashboard' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <div class="nav-section-title">Policies</div>
+      <a href="/customer/apply-policy" class="nav-link {% if 'apply-policy' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-file-circle-plus"></i><span>Apply for Policy</span>
+      </a>
+      <a href="/customer/history" class="nav-link {% if 'history' in request.path and 'question' not in request.path %}active{% endif %}">
+        <i class="fa-solid fa-clock-rotate-left"></i><span>My Applications</span>
+      </a>
+      <div class="nav-section-title">Support</div>
+      <a href="/customer/ask-question" class="nav-link {% if 'ask-question' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-circle-question"></i><span>Ask a Question</span>
+      </a>
+      <a href="/customer/question-history" class="nav-link {% if 'question-history' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-comments"></i><span>My Questions</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="/logout">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div class="topbar-title">
+        <i class="fa-solid fa-user-shield"></i>
+        {% block topbar_title %}Customer Portal{% endblock %}
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-badge"><i class="fa-solid fa-circle" style="font-size:.4rem"></i> {{ request.user.first_name }}</span>
+      </div>
+    </div>
+    <div class="dash-body">
+      {% if messages %}{% for m in messages %}
+        <div class="alert alert-{{ m.tags }} fade-in"><i class="fa-solid fa-circle-info"></i> {{ m }}</div>
+      {% endfor %}{% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

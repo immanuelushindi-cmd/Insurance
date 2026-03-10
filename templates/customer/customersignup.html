@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — ShieldNet</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/ins.css' %}">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card fade-in" style="max-width:520px">
+    <div class="auth-head">
+      <div class="auth-logo"><i class="fa-solid fa-user-plus"></i></div>
+      <h1>Create Account</h1>
+      <p>Register as a ShieldNet customer</p>
+    </div>
+    <div class="auth-body">
+      {% if messages %}{% for m in messages %}<div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation"></i> {{ m }}</div>{% endfor %}{% endif %}
+      <form method="post" enctype="multipart/form-data" autocomplete="off">{% csrf_token %}
+        <div class="form-section-title"><i class="fa-solid fa-lock"></i> Login Details</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Username</label>{% render_field userForm.username class="form-control" placeholder="Choose a username" %}</div>
+          <div class="form-group"><label class="form-label">Password</label>{% render_field userForm.password class="form-control" placeholder="Create a password" %}</div>
+          <div class="form-group"><label class="form-label">First Name</label>{% render_field userForm.first_name class="form-control" placeholder="First name" %}</div>
+          <div class="form-group"><label class="form-label">Last Name</label>{% render_field userForm.last_name class="form-control" placeholder="Last name" %}</div>
+        </div>
+        <div class="form-section-title" style="margin-top:.75rem"><i class="fa-solid fa-id-card"></i> Contact Info</div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Mobile Number</label>{% render_field customerForm.mobile class="form-control" placeholder="+254 7XX XXX XXX" %}</div>
+          <div class="form-group"><label class="form-label">Address</label>{% render_field customerForm.address class="form-control" placeholder="Your address" %}</div>
+          <div class="form-group form-full"><label class="form-label">Profile Picture <span style="color:var(--muted);font-weight:400">(optional)</span></label>{% render_field customerForm.profile_pic class="form-control" %}</div>
+        </div>
+        <button type="submit" class="btn btn-teal btn-full btn-lg" style="margin-top:1rem"><i class="fa-solid fa-user-check"></i> Create Account</button>
+      </form>
+      <div class="auth-foot">Already have an account? <a href="/customer/customerlogin">Sign in</a></div>
+      <div class="auth-foot" style="margin-top:.35rem"><a href="/" style="color:var(--muted)"><i class="fa-solid fa-arrow-left"></i> Back to home</a></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

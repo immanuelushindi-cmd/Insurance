@@ -1,0 +1,25 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block title %}Edit Policy — ShieldNet{% endblock %}
+{% block topbar_title %}Edit Policy{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/admin-policy">Policies</a><span class="sep">/</span><span class="current">Edit Policy</span></div>
+<div class="card fade-in" style="max-width:580px">
+  <div class="card-hd"><span class="card-hd-title"><i class="fa-solid fa-file-contract"></i> Edit Policy</span></div>
+  <div class="card-body">
+    <form method="post">{% csrf_token %}
+      <div class="form-grid">
+        <div class="form-group form-full"><label class="form-label">Category</label>{% render_field policyForm.category class="form-control" %}</div>
+        <div class="form-group form-full"><label class="form-label">Policy Name</label>{% render_field policyForm.policy_name class="form-control" placeholder="e.g. Gold Life Plan" %}</div>
+        <div class="form-group"><label class="form-label">Sum Assured (KES)</label>{% render_field policyForm.sum_assurance class="form-control" placeholder="e.g. 500000" %}</div>
+        <div class="form-group"><label class="form-label">Premium (KES/yr)</label>{% render_field policyForm.premium class="form-control" placeholder="e.g. 12000" %}</div>
+        <div class="form-group"><label class="form-label">Tenure (years)</label>{% render_field policyForm.tenure class="form-control" placeholder="e.g. 10" %}</div>
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+        <button type="submit" class="btn btn-teal"><i class="fa-solid fa-save"></i> Save Changes</button>
+        <a href="/admin-view-policy" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

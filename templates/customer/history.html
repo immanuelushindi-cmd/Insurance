@@ -1,0 +1,47 @@
+{% extends 'customer/customerbase.html' %}
+{% block title %}My Applications — ShieldNet{% endblock %}
+{% block topbar_title %}My Applications{% endblock %}
+{% block content %}
+<div class="page-hd fade-in">
+  <h2>My Applications</h2>
+  <p>Track the status of all your policy applications</p>
+</div>
+<div class="card fade-in">
+  <div class="card-hd">
+    <span class="card-hd-title"><i class="fa-solid fa-clock-rotate-left"></i> Application History</span>
+    <a href="/customer/apply-policy" class="btn btn-teal btn-sm"><i class="fa-solid fa-plus"></i> Apply for New Policy</a>
+  </div>
+  <div class="table-wrap">
+    <table class="ins-table">
+      <thead>
+        <tr><th>#</th><th>Policy Name</th><th>Category</th><th>Premium/yr</th><th>Applied On</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for p in policies %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ p.Policy.policy_name }}</strong></td>
+          <td><span class="badge badge-teal">{{ p.Policy.category }}</span></td>
+          <td>KES {{ p.Policy.premium|floatformat:0 }}</td>
+          <td>{{ p.creation_date }}</td>
+          <td>
+            {% if p.status == 'Approved' %}
+              <span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Approved</span>
+            {% elif p.status == 'Disapproved' %}
+              <span class="badge badge-red"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>
+            {% else %}
+              <span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pending Review</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align:center;padding:2.5rem;color:var(--muted)">
+          <i class="fa-solid fa-folder-open" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>
+          No applications yet. <a href="/customer/apply-policy">Apply for a policy</a>
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

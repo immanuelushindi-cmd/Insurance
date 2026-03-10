@@ -1,0 +1,23 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block title %}Reply to Question — ShieldNet{% endblock %}
+{% block topbar_title %}Reply to Question{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/admin-question">Questions</a><span class="sep">/</span><span class="current">Reply</span></div>
+<div class="card fade-in" style="max-width:580px">
+  <div class="card-hd"><span class="card-hd-title"><i class="fa-solid fa-reply"></i> Reply to Question</span></div>
+  <div class="card-body">
+    <div style="background:var(--bg);border-radius:8px;padding:1rem;margin-bottom:1.25rem;border-left:3px solid var(--teal)">
+      <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:.3rem">Customer Question</div>
+      <p style="font-size:.9rem;color:var(--ink-2)">{{ questionForm.instance.description }}</p>
+    </div>
+    <form method="post">{% csrf_token %}
+      <div class="form-group"><label class="form-label">Your Reply</label>{% render_field questionForm.admin_comment class="form-control" placeholder="Type your reply here…" %}</div>
+      <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+        <button type="submit" class="btn btn-teal"><i class="fa-solid fa-paper-plane"></i> Send Reply</button>
+        <a href="/admin-question" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

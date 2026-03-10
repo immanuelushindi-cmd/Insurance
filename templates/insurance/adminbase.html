@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin — ShieldNet{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/ins.css' %}">
+</head>
+<body>
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo"><i class="fa-solid fa-shield-halved"></i></div>
+      <span class="sidebar-brand-name">Shield<span>Net</span></span>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-avatar"><i class="fa-solid fa-user-tie"></i></div>
+      <div>
+        <div class="sidebar-uname">Administrator</div>
+        <div class="sidebar-role">Admin Panel</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Main</div>
+      <a href="/admin-dashboard" class="nav-link {% if request.path == '/admin-dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="/admin-view-customer" class="nav-link {% if 'customer' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-users"></i><span>Customers</span>
+      </a>
+      <div class="nav-section-title">Policies</div>
+      <a href="/admin-category" class="nav-link {% if 'category' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-layer-group"></i><span>Categories</span>
+      </a>
+      <a href="/admin-policy" class="nav-link {% if 'policy' in request.path and 'holder' not in request.path %}active{% endif %}">
+        <i class="fa-solid fa-file-contract"></i><span>Policies</span>
+      </a>
+      <div class="nav-section-title">Applications</div>
+      <a href="/admin-view-policy-holder" class="nav-link {% if 'policy-holder' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-clipboard-list"></i><span>All Applications</span>
+      </a>
+      <a href="/admin-view-approved-policy-holder" class="nav-link">
+        <i class="fa-solid fa-circle-check"></i><span>Approved</span>
+      </a>
+      <a href="/admin-view-waiting-policy-holder" class="nav-link">
+        <i class="fa-solid fa-clock"></i><span>Pending</span>
+      </a>
+      <a href="/admin-view-disapproved-policy-holder" class="nav-link">
+        <i class="fa-solid fa-circle-xmark"></i><span>Rejected</span>
+      </a>
+      <div class="nav-section-title">Support</div>
+      <a href="/admin-question" class="nav-link {% if 'question' in request.path %}active{% endif %}">
+        <i class="fa-solid fa-circle-question"></i><span>Questions</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <form method="post" action="/logout">
+        {% csrf_token %}
+        <button type="submit" class="sidebar-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div class="topbar-title">
+        <i class="fa-solid fa-shield-halved"></i>
+        {% block topbar_title %}Dashboard{% endblock %}
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-badge"><i class="fa-solid fa-circle" style="font-size:.4rem"></i> System Active</span>
+      </div>
+    </div>
+    <div class="dash-body">
+      {% if messages %}{% for m in messages %}
+        <div class="alert alert-{{ m.tags }} fade-in"><i class="fa-solid fa-circle-info"></i> {{ m }}</div>
+      {% endfor %}{% endif %}
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+</body>
+</html>

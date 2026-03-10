@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShieldNet Insurance — Protect What Matters</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/ins.css' %}">
+</head>
+<body>
+{% include "insurance/navbar.html" %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i class="fa-solid fa-shield-halved"></i> Trusted Insurance Management</div>
+    <h1>Protect What<br><em>Matters Most.</em></h1>
+    <p>Comprehensive insurance policies tailored for every stage of life. Apply online, track your coverage, and get support — all in one place.</p>
+    <div class="hero-btns">
+      <a href="/customer/customerclick" class="btn btn-teal btn-lg"><i class="fa-solid fa-arrow-right"></i> Get Coverage Today</a>
+      <a href="/aboutus" class="btn btn-outline-white btn-lg"><i class="fa-solid fa-circle-info"></i> Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-val">50K+</div><div class="hero-stat-lbl">Policyholders</div></div>
+      <div><div class="hero-stat-val">20+</div><div class="hero-stat-lbl">Policy Types</div></div>
+      <div><div class="hero-stat-val">99%</div><div class="hero-stat-lbl">Claim Rate</div></div>
+      <div><div class="hero-stat-val">24/7</div><div class="hero-stat-lbl">Support</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="padding:4rem 2rem;background:var(--white)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="section-label" style="justify-content:center"><span>Why ShieldNet</span></div>
+      <h2 class="section-title" style="text-align:center">Insurance You Can Trust</h2>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:.3rem">Simple, transparent, and always on your side.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+      <div style="text-align:center;padding:1.75rem 1.25rem">
+        <div class="stat-icon teal" style="margin:0 auto .9rem;width:56px;height:56px;border-radius:16px"><i class="fa-solid fa-bolt"></i></div>
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">Instant Application</h3>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65">Apply for any policy online in under 5 minutes — no paperwork, no queues.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem">
+        <div class="stat-icon green" style="margin:0 auto .9rem;width:56px;height:56px;border-radius:16px"><i class="fa-solid fa-circle-check"></i></div>
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">Quick Claims</h3>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65">Our streamlined claims process ensures you receive your payout when you need it most.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem">
+        <div class="stat-icon gold" style="margin:0 auto .9rem;width:56px;height:56px;border-radius:16px"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">Comprehensive Cover</h3>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65">Life, health, vehicle, and property insurance under one trusted provider.</p>
+      </div>
+      <div style="text-align:center;padding:1.75rem 1.25rem">
+        <div class="stat-icon teal" style="margin:0 auto .9rem;width:56px;height:56px;border-radius:16px"><i class="fa-solid fa-headset"></i></div>
+        <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.3rem">24/7 Support</h3>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.65">Our dedicated support team is always available to answer your questions and concerns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section style="background:var(--navy);padding:3.5rem 2rem;text-align:center">
+  <div style="max-width:680px;margin:0 auto">
+    <i class="fa-solid fa-quote-left" style="font-size:2rem;color:var(--teal);opacity:.5;margin-bottom:1rem;display:block"></i>
+    <blockquote style="font-family:'Fraunces',serif;font-size:1.5rem;font-style:italic;color:#fff;line-height:1.45;margin-bottom:1rem">
+      "Whole life insurance does two things for you — it protects your family and allows you to save for your future."
+    </blockquote>
+    <cite style="font-size:.85rem;color:rgba(255,255,255,.45)">— Dinara, ShieldNet Customer</cite>
+  </div>
+</section>
+
+{% include "insurance/footer.html" %}
+</body>
+</html>

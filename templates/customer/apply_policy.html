@@ -1,0 +1,42 @@
+{% extends 'customer/customerbase.html' %}
+{% block title %}Apply for Policy — ShieldNet{% endblock %}
+{% block topbar_title %}Apply for Policy{% endblock %}
+{% block content %}
+<div class="page-hd fade-in">
+  <h2>Available Policies</h2>
+  <p>{{ policies|length }} active policies available for you to apply</p>
+</div>
+<div class="card fade-in">
+  <div class="card-hd"><span class="card-hd-title"><i class="fa-solid fa-file-contract"></i> All Policies</span></div>
+  <div class="table-wrap">
+    <table class="ins-table">
+      <thead>
+        <tr><th>#</th><th>Policy Name</th><th>Category</th><th>Sum Assured</th><th>Premium/yr</th><th>Tenure</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for p in policies %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ p.policy_name }}</strong></td>
+          <td><span class="badge badge-teal">{{ p.category }}</span></td>
+          <td>KES {{ p.sum_assurance|floatformat:0 }}</td>
+          <td>KES {{ p.premium|floatformat:0 }}</td>
+          <td>{{ p.tenure }} yr{{ p.tenure|pluralize }}</td>
+          <td>
+            <a href="/customer/apply/{{ p.id }}" class="btn btn-teal btn-sm"
+               onclick="return confirm('Apply for {{ p.policy_name }}?')">
+              <i class="fa-solid fa-paper-plane"></i> Apply
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" style="text-align:center;padding:2.5rem;color:var(--muted)">
+          <i class="fa-solid fa-file-circle-xmark" style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.3"></i>
+          No policies available right now.
+        </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

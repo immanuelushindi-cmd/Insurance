@@ -1,0 +1,40 @@
+{% extends 'insurance/adminbase.html' %}
+{% block title %}Rejected Applications — ShieldNet{% endblock %}
+{% block topbar_title %}Rejected Applications{% endblock %}
+{% block content %}
+<div class="flex-between page-hd">
+  <div><h2>Rejected Applications</h2><p>{{ policyrecords|length }} application{{ policyrecords|length|pluralize }}</p></div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+    <a href="/admin-view-policy-holder" class="btn btn-outline btn-sm">All</a>
+    <a href="/admin-view-approved-policy-holder" class="btn btn-success btn-sm">Approved</a>
+    <a href="/admin-view-waiting-policy-holder" class="btn btn-gold btn-sm" style="background:var(--gold);color:var(--navy)">Pending</a>
+    <a href="/admin-view-disapproved-policy-holder" class="btn btn-danger btn-sm">Rejected</a>
+  </div>
+</div>
+<div class="card fade-in">
+  <div class="table-wrap">
+    <table class="ins-table">
+      <thead><tr><th>#</th><th>Customer</th><th>Policy</th><th>Category</th><th>Premium</th><th>Applied</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for r in policyrecords %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ r.customer.get_name }}</strong></td>
+          <td>{{ r.Policy.policy_name }}</td>
+          <td><span class="badge badge-teal">{{ r.Policy.category }}</span></td>
+          <td>KES {{ r.Policy.premium }}</td>
+          <td>{{ r.creation_date }}</td>
+          <td>
+            {% if r.status == 'Approved' %}<span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> Approved</span>
+            {% elif r.status == 'Disapproved' %}<span class="badge badge-red"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>
+            {% else %}<span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Pending</span>{% endif %}
+          </td>
+          
+        </tr>
+        {% empty %}<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--muted)">No applications found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

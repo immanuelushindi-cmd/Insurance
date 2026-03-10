@@ -1,0 +1,45 @@
+{% extends 'customer/customerbase.html' %}
+{% block title %}My Questions — ShieldNet{% endblock %}
+{% block topbar_title %}My Questions{% endblock %}
+{% block content %}
+<div class="flex-between page-hd fade-in">
+  <div><h2>My Questions</h2><p>{{ questions|length }} question{{ questions|length|pluralize }} submitted</p></div>
+  <a href="/customer/ask-question" class="btn btn-teal btn-sm"><i class="fa-solid fa-plus"></i> Ask a Question</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:1rem">
+  {% for q in questions %}
+  <div class="card fade-in" style="border-left:3px solid {% if q.admin_comment != 'Nothing' %}var(--teal){% else %}var(--border){% endif %}">
+    <div class="card-body" style="display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start">
+      <div>
+        <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:.3rem">
+          <i class="fa-solid fa-calendar"></i> {{ q.asked_date }}
+        </div>
+        <p style="font-weight:600;color:var(--ink);margin-bottom:.6rem">{{ q.description }}</p>
+        {% if q.admin_comment != 'Nothing' %}
+        <div style="background:var(--teal-soft);border-radius:8px;padding:.75rem 1rem;display:flex;gap:.6rem;align-items:flex-start">
+          <i class="fa-solid fa-reply" style="color:var(--teal);margin-top:2px;flex-shrink:0"></i>
+          <div>
+            <div style="font-size:.7rem;font-weight:700;color:var(--teal);margin-bottom:.2rem;text-transform:uppercase;letter-spacing:.5px">Admin Reply</div>
+            <p style="font-size:.875rem;color:var(--ink-2);margin:0">{{ q.admin_comment }}</p>
+          </div>
+        </div>
+        {% else %}
+        <span class="badge badge-gold"><i class="fa-solid fa-clock"></i> Awaiting reply</span>
+        {% endif %}
+      </div>
+      <span class="badge {% if q.admin_comment != 'Nothing' %}badge-teal{% else %}badge-muted{% endif %}">
+        {% if q.admin_comment != 'Nothing' %}Answered{% else %}Pending{% endif %}
+      </span>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card">
+    <div class="card-body" style="text-align:center;padding:3rem;color:var(--muted)">
+      <i class="fa-solid fa-comments" style="font-size:2.5rem;opacity:.2;display:block;margin-bottom:.75rem"></i>
+      <p>No questions yet.</p>
+      <a href="/customer/ask-question" class="btn btn-teal" style="margin-top:.75rem"><i class="fa-solid fa-plus"></i> Ask First Question</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

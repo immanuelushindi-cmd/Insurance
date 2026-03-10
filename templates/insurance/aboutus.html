@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — ShieldNet</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/ins.css' %}"></head>
+<body>
+{% include "insurance/navbar.html" %}
+<div class="pub-page">
+  <div class="pub-section fade-in">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">About ShieldNet Insurance</h2>
+    <p style="color:var(--ink-3);line-height:1.75;max-width:720px;margin-top:.5rem">ShieldNet has been protecting families and businesses since 2010. With a portfolio of over 20 tailored insurance products, we provide peace of mind to more than 50,000 policyholders. Our digital-first platform makes it easy to apply, manage, and claim — all from the comfort of your device.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-bottom:3rem">
+    <div class="card fade-in"><div class="card-body" style="text-align:center"><div class="stat-icon teal" style="margin:0 auto .75rem"><i class="fa-solid fa-shield-halved"></i></div><h3 style="font-size:1.8rem;font-family:'Fraunces',serif;font-weight:700;color:var(--navy)">50K+</h3><p style="color:var(--muted);font-size:.82rem">Policyholders</p></div></div>
+    <div class="card fade-in d1"><div class="card-body" style="text-align:center"><div class="stat-icon gold" style="margin:0 auto .75rem"><i class="fa-solid fa-file-contract"></i></div><h3 style="font-size:1.8rem;font-family:'Fraunces',serif;font-weight:700;color:var(--navy)">20+</h3><p style="color:var(--muted);font-size:.82rem">Policy Types</p></div></div>
+    <div class="card fade-in d2"><div class="card-body" style="text-align:center"><div class="stat-icon green" style="margin:0 auto .75rem"><i class="fa-solid fa-circle-check"></i></div><h3 style="font-size:1.8rem;font-family:'Fraunces',serif;font-weight:700;color:var(--navy)">15yr</h3><p style="color:var(--muted);font-size:.82rem">In Business</p></div></div>
+    <div class="card fade-in d3"><div class="card-body" style="text-align:center"><div class="stat-icon teal" style="margin:0 auto .75rem"><i class="fa-solid fa-headset"></i></div><h3 style="font-size:1.8rem;font-family:'Fraunces',serif;font-weight:700;color:var(--navy)">24/7</h3><p style="color:var(--muted);font-size:.82rem">Support</p></div></div>
+  </div>
+</div>
+{% include "insurance/footer.html" %}
+</body></html>

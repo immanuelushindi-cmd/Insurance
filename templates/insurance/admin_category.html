@@ -1,0 +1,28 @@
+{% extends 'insurance/adminbase.html' %}
+{% block title %}Categories — ShieldNet{% endblock %}
+{% block topbar_title %}Manage Categories{% endblock %}
+{% block content %}
+<div class="page-hd"><h2>Categories</h2><p>Organise your insurance policies by category</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
+  <a href="/admin-add-category" class="card fade-in" style="text-decoration:none;display:block;padding:1.75rem;text-align:center;border:2px dashed var(--teal);background:var(--teal-soft);transition:.2s" onmouseover="this.style.borderStyle='solid'" onmouseout="this.style.borderStyle='dashed'">
+    <div style="width:52px;height:52px;background:var(--teal);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin:0 auto .75rem"><i class="fa-solid fa-plus"></i></div>
+    <h4 style="font-size:.9rem;font-weight:700;color:var(--teal)">Add Category</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Create a new insurance category</p>
+  </a>
+  <a href="/admin-view-category" class="card fade-in d1" style="text-decoration:none;display:block;padding:1.75rem;text-align:center">
+    <div style="width:52px;height:52px;background:var(--teal-soft);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--teal);margin:0 auto .75rem"><i class="fa-solid fa-eye"></i></div>
+    <h4 style="font-size:.9rem;font-weight:700;color:var(--ink)">View Categories</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Browse all categories</p>
+  </a>
+  <a href="/admin-update-category" class="card fade-in d2" style="text-decoration:none;display:block;padding:1.75rem;text-align:center">
+    <div style="width:52px;height:52px;background:var(--gold-soft);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--gold);margin:0 auto .75rem"><i class="fa-solid fa-pen"></i></div>
+    <h4 style="font-size:.9rem;font-weight:700;color:var(--ink)">Edit Categories</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Update existing categories</p>
+  </a>
+  <a href="/admin-delete-category" class="card fade-in d3" style="text-decoration:none;display:block;padding:1.75rem;text-align:center">
+    <div style="width:52px;height:52px;background:var(--red-soft);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--red);margin:0 auto .75rem"><i class="fa-solid fa-trash"></i></div>
+    <h4 style="font-size:.9rem;font-weight:700;color:var(--ink)">Delete Categories</h4>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.2rem">Remove unwanted categories</p>
+  </a>
+</div>
+{% endblock %}

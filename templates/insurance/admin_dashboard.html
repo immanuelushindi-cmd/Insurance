@@ -1,0 +1,78 @@
+{% extends 'insurance/adminbase.html' %}
+{% block title %}Dashboard — ShieldNet Admin{% endblock %}
+{% block topbar_title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-hd fade-in">
+  <h2>Overview</h2>
+  <p>System-wide snapshot as of today</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card fade-in d1">
+    <div class="stat-icon teal"><i class="fa-solid fa-users"></i></div>
+    <div><div class="stat-val">{{ total_user }}</div><div class="stat-lbl">Customers</div></div>
+  </div>
+  <div class="stat-card fade-in d1">
+    <div class="stat-icon gold"><i class="fa-solid fa-layer-group"></i></div>
+    <div><div class="stat-val">{{ total_category }}</div><div class="stat-lbl">Categories</div></div>
+  </div>
+  <div class="stat-card fade-in d2">
+    <div class="stat-icon navy"><i class="fa-solid fa-file-contract"></i></div>
+    <div><div class="stat-val">{{ total_policy }}</div><div class="stat-lbl">Policies</div></div>
+  </div>
+  <div class="stat-card fade-in d2">
+    <div class="stat-icon teal"><i class="fa-solid fa-clipboard-list"></i></div>
+    <div><div class="stat-val">{{ total_policy_holder }}</div><div class="stat-lbl">Applications</div></div>
+  </div>
+  <div class="stat-card fade-in d3">
+    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+    <div><div class="stat-val">{{ approved_policy_holder }}</div><div class="stat-lbl">Approved</div></div>
+  </div>
+  <div class="stat-card fade-in d3">
+    <div class="stat-icon red"><i class="fa-solid fa-clock"></i></div>
+    <div><div class="stat-val">{{ waiting_policy_holder }}</div><div class="stat-lbl">Pending</div></div>
+  </div>
+  <div class="stat-card fade-in d3">
+    <div class="stat-icon orange"><i class="fa-solid fa-circle-xmark"></i></div>
+    <div><div class="stat-val">{{ disapproved_policy_holder }}</div><div class="stat-lbl">Rejected</div></div>
+  </div>
+  <div class="stat-card fade-in d3">
+    <div class="stat-icon gold"><i class="fa-solid fa-circle-question"></i></div>
+    <div><div class="stat-val">{{ total_question }}</div><div class="stat-lbl">Questions</div></div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem">
+  <div class="card fade-in">
+    <div class="card-hd">
+      <span class="card-hd-title"><i class="fa-solid fa-bolt"></i> Quick Actions</span>
+    </div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:.6rem">
+      <a href="/admin-add-category" class="btn btn-outline btn-full"><i class="fa-solid fa-plus"></i> Add Category</a>
+      <a href="/admin-add-policy" class="btn btn-outline btn-full"><i class="fa-solid fa-plus"></i> Add Policy</a>
+      <a href="/admin-view-policy-holder" class="btn btn-teal btn-full"><i class="fa-solid fa-clipboard-list"></i> Review Applications</a>
+      <a href="/admin-question" class="btn btn-outline btn-full"><i class="fa-solid fa-circle-question"></i> View Questions</a>
+    </div>
+  </div>
+  <div class="card fade-in d1">
+    <div class="card-hd"><span class="card-hd-title"><i class="fa-solid fa-chart-pie"></i> Application Status</span></div>
+    <div class="card-body" style="display:flex;flex-direction:column;gap:.75rem">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:.875rem;display:flex;align-items:center;gap:.5rem"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Approved</span>
+        <span class="badge badge-green">{{ approved_policy_holder }}</span>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--green);height:100%;border-radius:4px;width:{% if total_policy_holder %}{% widthratio approved_policy_holder total_policy_holder 100 %}{% else %}0{% endif %}%"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:.875rem;display:flex;align-items:center;gap:.5rem"><i class="fa-solid fa-clock" style="color:var(--gold)"></i> Pending</span>
+        <span class="badge badge-gold">{{ waiting_policy_holder }}</span>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--gold);height:100%;border-radius:4px;width:{% if total_policy_holder %}{% widthratio waiting_policy_holder total_policy_holder 100 %}{% else %}0{% endif %}%"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:.875rem;display:flex;align-items:center;gap:.5rem"><i class="fa-solid fa-circle-xmark" style="color:var(--red)"></i> Rejected</span>
+        <span class="badge badge-red">{{ disapproved_policy_holder }}</span>
+      </div>
+      <div style="background:var(--border);border-radius:4px;height:6px"><div style="background:var(--red);height:100%;border-radius:4px;width:{% if total_policy_holder %}{% widthratio disapproved_policy_holder total_policy_holder 100 %}{% else %}0{% endif %}%"></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

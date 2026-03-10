@@ -1,0 +1,44 @@
+{% extends 'customer/customerbase.html' %}
+{% block title %}Dashboard — ShieldNet{% endblock %}
+{% block topbar_title %}My Dashboard{% endblock %}
+{% block content %}
+<div class="page-hd fade-in">
+  <h2>Welcome back, {{ request.user.first_name }}!</h2>
+  <p>Here's a summary of your insurance portfolio</p>
+</div>
+<div class="stats-grid">
+  <div class="stat-card fade-in d1">
+    <div class="stat-icon teal"><i class="fa-solid fa-file-contract"></i></div>
+    <div><div class="stat-val">{{ available_policy }}</div><div class="stat-lbl">Available Policies</div></div>
+  </div>
+  <div class="stat-card fade-in d1">
+    <div class="stat-icon navy"><i class="fa-solid fa-clipboard-list"></i></div>
+    <div><div class="stat-val">{{ applied_policy }}</div><div class="stat-lbl">My Applications</div></div>
+  </div>
+  <div class="stat-card fade-in d2">
+    <div class="stat-icon gold"><i class="fa-solid fa-layer-group"></i></div>
+    <div><div class="stat-val">{{ total_category }}</div><div class="stat-lbl">Categories</div></div>
+  </div>
+  <div class="stat-card fade-in d2">
+    <div class="stat-icon teal"><i class="fa-solid fa-circle-question"></i></div>
+    <div><div class="stat-val">{{ total_question }}</div><div class="stat-lbl">My Questions</div></div>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem" class="fade-in d3">
+  <a href="/customer/apply-policy" class="card" style="text-decoration:none;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:.2s" onmouseover="this.style.boxShadow='var(--sh-md)'" onmouseout="this.style.boxShadow='var(--sh)'">
+    <div class="stat-icon teal"><i class="fa-solid fa-file-circle-plus"></i></div>
+    <div><div style="font-weight:700;color:var(--ink)">Apply for a Policy</div><div style="font-size:.78rem;color:var(--muted)">Browse and apply for coverage</div></div>
+    <i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--muted)"></i>
+  </a>
+  <a href="/customer/history" class="card" style="text-decoration:none;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:.2s" onmouseover="this.style.boxShadow='var(--sh-md)'" onmouseout="this.style.boxShadow='var(--sh)'">
+    <div class="stat-icon gold"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div><div style="font-weight:700;color:var(--ink)">My Applications</div><div style="font-size:.78rem;color:var(--muted)">View status of your policies</div></div>
+    <i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--muted)"></i>
+  </a>
+  <a href="/customer/ask-question" class="card" style="text-decoration:none;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:.2s" onmouseover="this.style.boxShadow='var(--sh-md)'" onmouseout="this.style.boxShadow='var(--sh)'">
+    <div class="stat-icon green"><i class="fa-solid fa-circle-question"></i></div>
+    <div><div style="font-weight:700;color:var(--ink)">Ask a Question</div><div style="font-size:.78rem;color:var(--muted)">Get help from our support team</div></div>
+    <i class="fa-solid fa-chevron-right" style="margin-left:auto;color:var(--muted)"></i>
+  </a>
+</div>
+{% endblock %}

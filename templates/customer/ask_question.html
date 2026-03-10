@@ -1,0 +1,23 @@
+{% extends 'customer/customerbase.html' %}
+{% load widget_tweaks %}
+{% block title %}Ask a Question — ShieldNet{% endblock %}
+{% block topbar_title %}Ask a Question{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/customer/customer-dashboard">Dashboard</a><span class="sep">/</span><span>Ask Question</span></div>
+<div class="card fade-in" style="max-width:580px">
+  <div class="card-hd"><span class="card-hd-title"><i class="fa-solid fa-circle-question"></i> Ask Our Support Team</span></div>
+  <div class="card-body">
+    <p style="font-size:.875rem;color:var(--muted);margin-bottom:1.25rem">Our team typically responds within 24 hours on business days.</p>
+    <form method="post">{% csrf_token %}
+      <div class="form-group">
+        <label class="form-label">Your Question</label>
+        {% render_field questionForm.description class="form-control" rows="5" placeholder="Describe your question in detail…" style="resize:vertical;min-height:120px" %}
+      </div>
+      <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+        <button type="submit" class="btn btn-teal"><i class="fa-solid fa-paper-plane"></i> Submit Question</button>
+        <a href="/customer/question-history" class="btn btn-outline">View My Questions</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

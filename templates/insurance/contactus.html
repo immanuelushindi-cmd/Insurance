@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — ShieldNet</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/ins.css' %}"></head>
+<body>
+{% include "insurance/navbar.html" %}
+<div class="pub-page">
+  <div class="fade-in" style="max-width:620px">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title" style="margin-bottom:1.75rem">Contact Us</h2>
+    <div class="card">
+      <div class="card-body">
+        <form method="post">{% csrf_token %}
+          <div class="form-group"><label class="form-label">Your Name</label><input name="Name" class="form-control" required placeholder="Full name"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" name="Email" class="form-control" required placeholder="you@email.com"></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea name="Message" class="form-control" rows="5" required placeholder="Tell us how we can help…" style="resize:vertical"></textarea></div>
+          <button type="submit" class="btn btn-teal btn-full btn-lg"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% include "insurance/footer.html" %}
+</body></html>
